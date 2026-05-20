@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI for Financial Planners — A Smarter Day, Every Day</title>
+<style>
+:root {
+  --primary: #0d1f3c;
+  --primary-dark: #071529;
+  --primary-light: #e8edf5;
+  --primary-mid: #c5d0e6;
+  --secondary: #1a6fcf;
+  --secondary-light: #e3edf9;
+  --accent: #c49a00;
+  --accent-light: #fdf6e3;
+  --success: #1a7a4a;
+  --success-light: #e6f4ec;
+  --danger: #c0392b;
+  --notebooklm: #e8623a;
+  --notebooklm-light: #fdf0eb;
+  --gemini: #4285f4;
+  --gemini-light: #e8f0fe;
+  --chatgpt: #10a37f;
+  --chatgpt-light: #e6f7f3;
+  --canva: #7d2ae8;
+  --canva-light: #f3ebff;
+  --bg: #f2f5fa;
+  --white: #ffffff;
+  --ink: #0d1f3c;
+  --ink-2: #3d4f6e;
+  --ink-3: #7a8aa8;
+  --border: #c8d4e6;
+  --border-light: #e4eaf4;
+  --shadow-sm: 0 2px 8px rgba(13,31,60,0.10);
+  --shadow: 0 4px 20px rgba(13,31,60,0.13);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 60%,#1a3a6e 100%);color:#fff;padding:32px 24px 28px;text-align:center;border-bottom:3px solid var(--accent);}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.65;margin-bottom:8px;font-weight:600;}
+.site-header h1{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:8px;color:#fff;}
+.site-header .subtitle{font-size:13.5px;opacity:.75;margin-bottom:16px;}
+.header-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.header-badge{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:600;letter-spacing:.3px;}
+
+/* NAV */
+.main-nav{background:var(--primary);position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(13,31,60,0.4);}
+.main-nav-inner{display:flex;overflow-x:auto;scrollbar-width:none;justify-content:center;}
+.main-nav-inner::-webkit-scrollbar{display:none;}
+.nav-btn{background:none;border:none;color:rgba(255,255,255,0.65);padding:14px 18px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;display:flex;align-items:center;gap:7px;letter-spacing:.2px;}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,0.07);}
+.nav-btn.active{color:#fff;border-bottom-color:var(--accent);background:rgba(255,255,255,0.06);}
+.nav-num{background:rgba(255,255,255,0.15);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.nav-btn.active .nav-num{background:var(--accent);color:var(--primary);}
+
+/* PAGES */
+.page{display:none;max-width:960px;margin:0 auto;padding:28px 20px 60px;}
+.page.active{display:block;}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--border-light);margin-bottom:20px;overflow:hidden;}
+.card-head{background:var(--primary);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:10px;}
+.card-head h2{font-size:16px;font-weight:700;}
+.card-body{padding:20px 22px;}
+
+/* ALERTS */
+.alert{border-radius:var(--radius-sm);padding:13px 16px;margin-bottom:16px;font-size:13.5px;line-height:1.5;border-left:4px solid;}
+.alert-info{background:var(--secondary-light);border-color:var(--secondary);color:#1a3a6e;}
+.alert-success{background:var(--success-light);border-color:var(--success);color:#0f4a2c;}
+.alert-warn{background:var(--accent-light);border-color:var(--accent);color:#7a5a00;}
+.alert-notebooklm{background:var(--notebooklm-light);border-color:var(--notebooklm);color:#7a2e10;}
+.alert-gemini{background:var(--gemini-light);border-color:var(--gemini);color:#1a3d8a;}
+.alert-chatgpt{background:var(--chatgpt-light);border-color:var(--chatgpt);color:#065a45;}
+
+/* TOOL BADGES */
+.tool-badge{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 12px;font-size:11.5px;font-weight:700;letter-spacing:.3px;margin:2px;}
+.tool-any{background:#eef0f4;color:var(--ink-2);border:1px solid var(--border);}
+.tool-notebooklm{background:var(--notebooklm-light);color:#c04a20;border:1px solid #f5b89a;}
+.tool-gemini{background:var(--gemini-light);color:#1a4fa8;border:1px solid #b3cdf9;}
+.tool-chatgpt{background:var(--chatgpt-light);color:#065a45;border:1px solid #8fd5c5;}
+.tool-canva{background:var(--canva-light);color:#5a1ab0;border:1px solid #d0adfc;}
+.tool-claude{background:#f5edf9;color:#5a1a8a;border:1px solid #d8b4f8;}
+
+/* POSER ELEMENTS */
+.poser-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.poser-tab{padding:9px 18px;border-radius:30px;border:2px solid var(--border);background:var(--white);font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;color:var(--ink-2);}
+.poser-tab:hover{border-color:var(--primary);color:var(--primary);}
+.poser-tab.active-P{background:#1a5fa8;border-color:#1a5fa8;color:#fff;}
+.poser-tab.active-O{background:#7b2d8b;border-color:#7b2d8b;color:#fff;}
+.poser-tab.active-S{background:#1a7a4a;border-color:#1a7a4a;color:#fff;}
+.poser-tab.active-E{background:#c47a00;border-color:#c47a00;color:#fff;}
+.poser-tab.active-R{background:#b03060;border-color:#b03060;color:#fff;}
+
+.elem-panel{display:none;}
+.elem-panel.active{display:block;}
+
+.elem-box{border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:16px;display:flex;gap:14px;align-items:flex-start;}
+.elem-box-P{background:#e8f0fa;border:1px solid #b3cde8;}
+.elem-box-O{background:#f4e8fa;border:1px solid #d4a8e8;}
+.elem-box-S{background:#e8f5ee;border:1px solid #a8d8bc;}
+.elem-box-E{background:#fdf3e3;border:1px solid #e8c87a;}
+.elem-box-R{background:#fae8ee;border:1px solid #e8a8bc;}
+.elem-letter{font-size:36px;font-weight:900;line-height:1;flex-shrink:0;}
+.elem-letter-P{color:#1a5fa8;}
+.elem-letter-O{color:#7b2d8b;}
+.elem-letter-S{color:#1a7a4a;}
+.elem-letter-E{color:#c47a00;}
+.elem-letter-R{color:#b03060;}
+.elem-lbl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;margin-bottom:2px;}
+.elem-title{font-size:17px;font-weight:800;margin-bottom:4px;}
+
+/* PROGRESS DOTS */
+.progress-row{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:20px;}
+.pd{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--ink-3);transition:all .3s;cursor:pointer;}
+.pd.done-P{background:#1a5fa8;border-color:#1a5fa8;color:#fff;}
+.pd.done-O{background:#7b2d8b;border-color:#7b2d8b;color:#fff;}
+.pd.done-S{background:#1a7a4a;border-color:#1a7a4a;color:#fff;}
+.pd.done-E{background:#c47a00;border-color:#c47a00;color:#fff;}
+.pd.done-R{background:#b03060;border-color:#b03060;color:#fff;}
+.pd-line{flex:1;height:2px;background:var(--border);max-width:40px;}
+.pd-line.done{background:var(--primary);}
+
+/* NOTEPAD */
+.notepad{width:100%;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-size:13.5px;font-family:inherit;resize:vertical;min-height:80px;margin-top:10px;color:var(--ink);}
+.notepad:focus{outline:none;border-color:var(--secondary);}
+.btn-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center;}
+.btn{padding:8px 16px;border-radius:var(--radius-sm);border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-dark);}
+.btn-secondary{background:var(--secondary-light);color:var(--secondary);border:1.5px solid var(--secondary);}
+.btn-secondary:hover{background:var(--secondary);color:#fff;}
+.btn-danger{background:#fde8e6;color:var(--danger);border:1.5px solid #f5b8b2;}
+.btn-danger:hover{background:var(--danger);color:#fff;}
+.btn-copy{background:var(--primary-light);color:var(--primary);border:1.5px solid var(--primary-mid);font-size:12.5px;padding:6px 14px;}
+.btn-copy:hover{background:var(--primary);color:#fff;}
+.flash{font-size:12px;color:var(--success);font-weight:600;display:none;}
+
+/* SAMPLE PROMPT BLOCK */
+.sample-wrap{background:#f8fafd;border:1.5px solid var(--border);border-radius:var(--radius-sm);margin:12px 0;}
+.sample-label{background:var(--primary);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:var(--radius-sm) var(--radius-sm) 0 0;text-transform:uppercase;}
+.sample-body{padding:12px 14px;font-size:13px;line-height:1.7;white-space:pre-wrap;color:var(--ink-2);max-height:320px;overflow-y:auto;}
+.sample-footer{padding:8px 12px;border-top:1px solid var(--border-light);display:flex;align-items:center;gap:10px;}
+.copy-badge{font-size:12px;color:var(--chatgpt);font-weight:600;display:none;}
+
+/* BUILD MY PROMPT */
+.compiled-box{background:#0d1f3c;border-radius:var(--radius-sm);padding:16px 18px;color:#e8f0ff;font-size:13.5px;line-height:1.8;white-space:pre-wrap;min-height:100px;margin:14px 0;}
+.prompt-placeholder{color:rgba(255,255,255,0.3);font-style:italic;}
+.mp-field{margin-bottom:14px;}
+.mp-field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-3);display:block;margin-bottom:4px;}
+.mp-input{width:100%;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;font-size:13.5px;font-family:inherit;resize:vertical;color:var(--ink);}
+.mp-input:focus{outline:none;border-color:var(--secondary);}
+
+/* SAVED PROMPTS */
+.saved-card{background:var(--primary-light);border:1px solid var(--primary-mid);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:10px;}
+.saved-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;}
+.saved-card-title{font-size:13px;font-weight:700;color:var(--primary);}
+.saved-card-date{font-size:11.5px;color:var(--ink-3);}
+.saved-card-preview{font-size:12.5px;color:var(--ink-2);margin-bottom:8px;line-height:1.5;}
+.saved-card-btns{display:flex;gap:6px;}
+
+/* DAY IN LIFE */
+.infographic{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;}
+@media(min-width:700px){.infographic{grid-template-columns:repeat(6,1fr);}}
+@media(min-width:900px){.infographic{grid-template-columns:repeat(10,1fr);}}
+.inf-col{text-align:center;cursor:pointer;}
+.inf-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin:0 auto 5px;border:2px solid transparent;transition:transform .2s;}
+.inf-col:hover .inf-dot{transform:scale(1.15);}
+.inf-time{font-size:10px;color:var(--ink-3);margin-bottom:4px;}
+.inf-mini{font-size:10px;font-weight:600;color:var(--ink-2);line-height:1.3;}
+.phase-morning .inf-dot{background:#1a5fa8;color:#fff;border-color:#1a5fa8;}
+.phase-prospect .inf-dot{background:#7b2d8b;color:#fff;border-color:#7b2d8b;}
+.phase-product .inf-dot{background:#c47a00;color:#fff;border-color:#c47a00;}
+.phase-meeting .inf-dot{background:#1a7a4a;color:#fff;border-color:#1a7a4a;}
+.phase-service .inf-dot{background:#b03060;color:#fff;border-color:#b03060;}
+.phase-intel .inf-dot{background:#0d1f3c;color:#fff;border-color:#0d1f3c;}
+
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.leg{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-2);}
+.leg-dot{width:10px;height:10px;border-radius:50%;}
+
+/* SCENARIOS */
+.tl-group{margin-bottom:10px;}
+.tl-time{font-size:11.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;padding-left:4px;}
+.scenario{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;}
+.scenario-header{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;transition:background .2s;user-select:none;}
+.scenario-header:hover{background:var(--primary-light);}
+.sc-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;color:#fff;}
+.sc-title-wrap{flex:1;}
+.sc-title{font-size:14px;font-weight:700;color:var(--ink);}
+.sc-sub{font-size:12px;color:var(--ink-3);}
+.sc-tools{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;}
+.chevron{font-size:16px;color:var(--ink-3);transition:transform .3s;flex-shrink:0;}
+.chevron.open{transform:rotate(180deg);}
+.scenario-body{display:none;padding:16px 18px;border-top:1.5px solid var(--border-light);background:#fafbfd;}
+.scenario-body.open{display:block;}
+
+.context-box{background:var(--primary-light);border-left:3px solid var(--primary);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:14px;font-size:13.5px;color:var(--ink-2);}
+
+/* MARKET PAGE */
+.market-section{margin-bottom:24px;}
+
+/* CUSTOM INSTRUCTIONS */
+.steps-list{list-style:none;counter-reset:steps;}
+.steps-list li{counter-increment:steps;display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+.steps-list li::before{content:counter(steps);background:var(--primary);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* MY NOTES */
+.notes-display-block{background:var(--primary-light);border:1px solid var(--primary-mid);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:10px;}
+.notes-display-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-3);margin-bottom:5px;}
+.notes-display-val{font-size:13.5px;color:var(--ink);white-space:pre-wrap;}
+
+/* COLLAPSIBLE EXAMPLE */
+.example-toggle{background:var(--accent-light);border:1.5px solid var(--accent);border-radius:var(--radius-sm);padding:10px 14px;cursor:pointer;font-size:13px;font-weight:700;color:#7a5a00;width:100%;text-align:left;margin-bottom:10px;}
+.example-body{display:none;background:var(--accent-light);border:1.5px solid var(--accent);border-top:none;border-radius:0 0 var(--radius-sm) var(--radius-sm);padding:14px;font-size:13px;color:var(--ink-2);line-height:1.7;}
+.example-body.open{display:block;}
+hr{border:none;border-top:1.5px solid var(--border-light);margin:20px 0;}
+
+@media(max-width:600px){
+  .card-body{padding:14px 16px;}
+  .site-header h1{font-size:20px;}
+  .nav-btn{padding:11px 12px;font-size:12px;}
+  .infographic{grid-template-columns:repeat(4,1fr);}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="eyebrow">Financial Planners · AI Workshop</div>
+  <h1>AI for Financial Planners<br>A Smarter Day, Every Day</h1>
+  <div class="subtitle">Your interactive workshop companion — powered by Claude · ChatGPT · Gemini · NotebookLM</div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="main-nav-inner">
+    <button class="nav-btn active" onclick="showPage('poser',this)"><span class="nav-num">1</span>POSER Framework</button>
+    <button class="nav-btn" onclick="showPage('myprompt',this)"><span class="nav-num">2</span>Build My Prompt</button>
+    <button class="nav-btn" onclick="showPage('custominstructions',this)"><span class="nav-num">3</span>Custom Instructions</button>
+    <button class="nav-btn" onclick="showPage('dayinlife',this)"><span class="nav-num">4</span>Day in the Life</button>
+    <button class="nav-btn" onclick="showPage('markets',this)"><span class="nav-num">5</span>Market Updates</button>
+    <button class="nav-btn" onclick="showPage('mynotes',this)">📋 My Saved Notes</button>
+  </div>
+</nav>
+
+<!-- ======================== PAGE 1: POSER ======================== -->
+<div class="page active" id="page-poser">
+  <div class="card">
+    <div class="card-head"><h2>🧠 The P.O.S.E.R. Framework</h2></div>
+    <div class="card-body">
+      <div class="alert alert-info">A great AI prompt is not just a question — it's a brief. The P.O.S.E.R. framework gives your prompt structure so the AI knows exactly who you are, what you need, who it's for, and how to deliver it. Click each letter below to learn and practise.</div>
+
+      <div class="progress-row">
+        <div class="pd" id="ppd-P" onclick="showElem('P',null)">P</div>
+        <div class="pd-line" id="ppln-P"></div>
+        <div class="pd" id="ppd-O" onclick="showElem('O',null)">O</div>
+        <div class="pd-line" id="ppln-O"></div>
+        <div class="pd" id="ppd-S" onclick="showElem('S',null)">S</div>
+        <div class="pd-line" id="ppln-S"></div>
+        <div class="pd" id="ppd-E" onclick="showElem('E',null)">E</div>
+        <div class="pd-line" id="ppln-E"></div>
+        <div class="pd" id="ppd-R" onclick="showElem('R',null)">R</div>
+      </div>
+
+      <div class="poser-tabs">
+        <button class="poser-tab" id="tab-P" onclick="showElem('P',this)">P — Persona</button>
+        <button class="poser-tab" id="tab-O" onclick="showElem('O',this)">O — Objective</button>
+        <button class="poser-tab" id="tab-S" onclick="showElem('S',this)">S — Segment</button>
+        <button class="poser-tab" id="tab-E" onclick="showElem('E',this)">E — Essentials</button>
+        <button class="poser-tab" id="tab-R" onclick="showElem('R',this)">R — Relatability</button>
+      </div>
+
+      <!-- P -->
+      <div class="elem-panel" id="ep-P">
+        <div class="elem-box elem-box-P">
+          <div><div class="elem-letter elem-letter-P">P</div></div>
+          <div>
+            <div class="elem-lbl">Element 1</div>
+            <div class="elem-title">Persona — Tell AI who you are</div>
+            <p style="font-size:13.5px;color:var(--ink-2);">Set the scene. Tell the AI your role, experience, and context so it responds as a knowledgeable partner — not a generic assistant. The richer your persona, the more tailored the output.</p>
+          </div>
+        </div>
+        <div class="alert alert-success">✏️ <strong>Formula:</strong> "I am a [job title] at [company/firm] with [X years] of experience specialising in [area], working with [client type]."</div>
+        <div class="alert alert-info">
+          <strong>Examples for Financial Planners:</strong><br>
+          1. "I am an independent Financial Planner in Singapore with 10 years of experience in retirement, insurance, and investment planning for working professionals and business owners."<br><br>
+          2. "I am a tied agent specialising in life and critical illness insurance for families aged 30–50, with a client base of over 150 active policyholders."<br><br>
+          3. "I am a senior Financial Planner managing 200+ clients, focused on legacy and estate planning for high-net-worth individuals and business owners."
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;">Your Persona — take notes here:</label>
+        <textarea class="notepad" id="note-P" placeholder="Write your own Persona here. Tip: include your years of experience, specialisation, and client type..."></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveNote('P')">Save</button>
+          <button class="btn btn-danger" onclick="clearNote('P')">Clear</button>
+          <span class="flash" id="fm-P">✓ Saved!</span>
+        </div>
+      </div>
+
+      <!-- O -->
+      <div class="elem-panel" id="ep-O">
+        <div class="elem-box elem-box-O">
+          <div><div class="elem-letter elem-letter-O">O</div></div>
+          <div>
+            <div class="elem-lbl">Element 2</div>
+            <div class="elem-title">Objective — State exactly what you want</div>
+            <p style="font-size:13.5px;color:var(--ink-2);">Be specific about the output. Vague instructions produce vague results. Tell the AI exactly what you want it to create, draft, summarise, or do — and why.</p>
+          </div>
+        </div>
+        <div class="alert alert-success">✏️ <strong>Formula:</strong> "My goal is to [specific action] so that [who benefits and how]."</div>
+        <div class="alert alert-info">
+          <strong>Examples for Financial Planners:</strong><br>
+          1. "My goal is to draft a personalised birthday message for a client so I can strengthen our relationship and stand out meaningfully."<br><br>
+          2. "My objective is to summarise a new product brochure into 5 key talking points I can use confidently in a client conversation today."<br><br>
+          3. "My goal is to prepare 5 realistic client objections about this savings plan, with suggested responses I can use naturally in conversation."
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;">Your Objective — take notes here:</label>
+        <textarea class="notepad" id="note-O" placeholder="Write your Objective. What exactly do you want AI to produce for you?"></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveNote('O')">Save</button>
+          <button class="btn btn-danger" onclick="clearNote('O')">Clear</button>
+          <span class="flash" id="fm-O">✓ Saved!</span>
+        </div>
+      </div>
+
+      <!-- S -->
+      <div class="elem-panel" id="ep-S">
+        <div class="elem-box elem-box-S">
+          <div><div class="elem-letter elem-letter-S">S</div></div>
+          <div>
+            <div class="elem-lbl">Element 3</div>
+            <div class="elem-title">Segment — Describe your audience</div>
+            <p style="font-size:13.5px;color:var(--ink-2);">Who is the output for? The AI needs to know the reader's background, knowledge level, and context so it pitches the tone and complexity exactly right.</p>
+          </div>
+        </div>
+        <div class="alert alert-success">✏️ <strong>Formula:</strong> "My audience is [who they are], aged [range], who [their context, level of knowledge, and what matters to them]."</div>
+        <div class="alert alert-info">
+          <strong>Examples for Financial Planners:</strong><br>
+          1. "My client is a 38-year-old married professional with 2 young children, no existing life insurance, and worried about what would happen to his family if something happened to him."<br><br>
+          2. "My audience is clients who attended my webinar — working adults with limited insurance knowledge who prefer plain language and clear comparisons."<br><br>
+          3. "My client is a 55-year-old business owner approaching retirement with an existing investment portfolio but no legacy or estate plan."
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;">Your Segment — take notes here:</label>
+        <textarea class="notepad" id="note-S" placeholder="Describe your audience or client. Who is reading or using this output?"></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveNote('S')">Save</button>
+          <button class="btn btn-danger" onclick="clearNote('S')">Clear</button>
+          <span class="flash" id="fm-S">✓ Saved!</span>
+        </div>
+      </div>
+
+      <!-- E -->
+      <div class="elem-panel" id="ep-E">
+        <div class="elem-box elem-box-E">
+          <div><div class="elem-letter elem-letter-E">E</div></div>
+          <div>
+            <div class="elem-lbl">Element 4</div>
+            <div class="elem-title">Essentials — Specify must-haves and exclusions</div>
+            <p style="font-size:13.5px;color:var(--ink-2);">List what must be included and what must be left out. This is where you control quality and compliance. Be explicit — AI doesn't know your business rules unless you tell it.</p>
+          </div>
+        </div>
+        <div class="alert alert-success">✏️ <strong>Formula:</strong> "Please include: (1) [first must-have], (2) [second], (3) [third]. Do NOT include [what to exclude]."</div>
+        <div class="alert alert-info">
+          <strong>Examples for Financial Planners:</strong><br>
+          1. "Include: (1) a plain-English product summary, (2) why it suits this client profile, (3) a soft next-step invitation. Do NOT include specific return projections or guarantee language."<br><br>
+          2. "Include MAS-compliant disclaimers. Ensure content does not constitute a product solicitation. Do not recommend specific funds or returns."<br><br>
+          3. "Include the 3 most common objections and a natural-sounding response to each. Do not use jargon. Keep each response under 5 sentences."
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;">Your Essentials — take notes here:</label>
+        <textarea class="notepad" id="note-E" placeholder="What must the output include? What must it exclude? List your must-haves and guardrails."></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveNote('E')">Save</button>
+          <button class="btn btn-danger" onclick="clearNote('E')">Clear</button>
+          <span class="flash" id="fm-E">✓ Saved!</span>
+        </div>
+      </div>
+
+      <!-- R -->
+      <div class="elem-panel" id="ep-R">
+        <div class="elem-box elem-box-R">
+          <div><div class="elem-letter elem-letter-R">R</div></div>
+          <div>
+            <div class="elem-lbl">Element 5</div>
+            <div class="elem-title">Relatability — Set the tone, format and length</div>
+            <p style="font-size:13.5px;color:var(--ink-2);">Tell the AI how to sound and what it should look like. Match the channel: a WhatsApp message is very different from a presentation script or an email. Give it a word count or format constraint.</p>
+          </div>
+        </div>
+        <div class="alert alert-success">✏️ <strong>Formula:</strong> "Use a [tone] voice. Format as [email/WhatsApp/bullets/table]. Keep it under [word count]. Suitable for [context]."</div>
+        <div class="alert alert-info">
+          <strong>Examples for Financial Planners:</strong><br>
+          1. "Use a warm, conversational tone — as if texting a friend I've known for years. Keep it under 80 words. Format for WhatsApp."<br><br>
+          2. "Professional but approachable. Suitable for a follow-up email after a client review meeting. Under 200 words. No jargon."<br><br>
+          3. "Calm, factual, and reassuring. My client is anxious about market volatility. Avoid alarming language. Under 150 words. Suitable for a WhatsApp voice note script."
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;">Your Relatability — take notes here:</label>
+        <textarea class="notepad" id="note-R" placeholder="What tone, format, and length do you want? Which channel is this for?"></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveNote('R')">Save</button>
+          <button class="btn btn-danger" onclick="clearNote('R')">Clear</button>
+          <span class="flash" id="fm-R">✓ Saved!</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PAGE 2: BUILD MY PROMPT ======================== -->
+<div class="page" id="page-myprompt">
+  <div class="card">
+    <div class="card-head"><h2>⚡ Build My Prompt</h2></div>
+    <div class="card-body">
+      <div class="alert alert-info">Fill in each P.O.S.E.R. element below — your full prompt assembles automatically in real time. Copy it and paste it into Claude, ChatGPT, or Gemini. Your work is saved automatically in this browser.</div>
+
+      <button class="example-toggle" onclick="toggleExample('bmp-ex')">📖 See a worked example — MAS-compliant social media post ▾</button>
+      <div class="example-body" id="bmp-ex">
+        <strong>P — Persona:</strong> I am an independent Financial Planner in Singapore with 9 years of experience, specialising in retirement and protection planning for working professionals.<br><br>
+        <strong>O — Objective:</strong> My goal is to write a MAS-compliant social media post about the recent CareShield Life updates, to educate my audience and invite them to connect.<br><br>
+        <strong>S — Segment:</strong> My audience is Singapore working professionals aged 30–50 who are unfamiliar with disability insurance and long-term care schemes.<br><br>
+        <strong>E — Essentials:</strong> Include a brief explanation of the change, why it matters, and a non-salesy invitation to follow me. Do NOT recommend any specific products or make any return claims. Must comply with MAS Guidelines on Digital Prospecting.<br><br>
+        <strong>R — Relatability:</strong> Use a friendly, educational tone. Keep it under 150 words. Suitable for LinkedIn or Facebook. Easy to read on mobile.
+      </div>
+
+      <hr/>
+
+      <div class="mp-field">
+        <label style="font-size:13px;font-weight:700;color:var(--ink-2);">What is your task today? (optional label)</label>
+        <input class="mp-input" id="my-task" type="text" placeholder="e.g. Birthday message for client, Product summary, Social media post..." oninput="liveUpdate()"/>
+      </div>
+
+      <div class="mp-field">
+        <label><span style="background:#1a5fa8;color:#fff;padding:2px 8px;border-radius:4px;margin-right:6px;font-size:12px;">P</span> Persona — Who are you?</label>
+        <textarea class="mp-input" id="mp-P" rows="2" placeholder="I am a Financial Planner in Singapore with X years of experience..." oninput="liveUpdate()"></textarea>
+      </div>
+      <div class="mp-field">
+        <label><span style="background:#7b2d8b;color:#fff;padding:2px 8px;border-radius:4px;margin-right:6px;font-size:12px;">O</span> Objective — What do you want?</label>
+        <textarea class="mp-input" id="mp-O" rows="2" placeholder="My goal is to..." oninput="liveUpdate()"></textarea>
+      </div>
+      <div class="mp-field">
+        <label><span style="background:#1a7a4a;color:#fff;padding:2px 8px;border-radius:4px;margin-right:6px;font-size:12px;">S</span> Segment — Who is it for?</label>
+        <textarea class="mp-input" id="mp-S" rows="2" placeholder="My audience is / My client is..." oninput="liveUpdate()"></textarea>
+      </div>
+      <div class="mp-field">
+        <label><span style="background:#c47a00;color:#fff;padding:2px 8px;border-radius:4px;margin-right:6px;font-size:12px;">E</span> Essentials — What must be included / excluded?</label>
+        <textarea class="mp-input" id="mp-E" rows="2" placeholder="Please include: (1)... (2)... Do NOT include..." oninput="liveUpdate()"></textarea>
+      </div>
+      <div class="mp-field">
+        <label><span style="background:#b03060;color:#fff;padding:2px 8px;border-radius:4px;margin-right:6px;font-size:12px;">R</span> Relatability — Tone, format, length?</label>
+        <textarea class="mp-input" id="mp-R" rows="2" placeholder="Use a [tone] tone. Format as [email/WhatsApp/bullets]. Under [X] words." oninput="liveUpdate()"></textarea>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-3);margin-bottom:6px;">Your Assembled Prompt:</div>
+      <div class="compiled-box" id="compiled-prompt"><span class="prompt-placeholder">Start filling in the fields above — your prompt will appear here automatically.</span></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="copyCompiled()">📋 Copy Prompt</button>
+        <button class="btn btn-secondary" onclick="saveMyPrompt()">💾 Save Prompt</button>
+        <button class="btn btn-danger" onclick="clearAll()">Clear All</button>
+        <span class="flash" id="fm-copy">✓ Copied!</span>
+        <span class="flash" id="fm-save">✓ Saved!</span>
+      </div>
+
+      <div id="saved-prompts-wrap" style="display:none;margin-top:20px;">
+        <hr/>
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--primary);">💾 My Saved Prompts</div>
+        <div id="saved-prompts-list"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PAGE 3: CUSTOM INSTRUCTIONS ======================== -->
+<div class="page" id="page-custominstructions">
+  <div class="card">
+    <div class="card-head"><h2>⚙️ Custom Instructions — Train AI to Know You</h2></div>
+    <div class="card-body">
+      <div class="alert alert-info">Custom Instructions teach your AI tool about you — once set up, you don't need to re-introduce yourself every conversation. The AI will remember your role, your clients, your style, and your guardrails automatically.</div>
+      <div class="alert alert-warn">⚠️ <strong>Note:</strong> Custom Instructions work in <strong>ChatGPT</strong> (Settings → Personalisation → Custom Instructions), <strong>Claude</strong> (Profile → Settings → Instructions for Claude) and <strong>Gemini</strong> (Settings → Personal Intelligence/Personal Context → turn on Instructions → Add +). NotebookLM does not use custom instructions.</div>
+
+      <h3 style="font-size:15px;margin-bottom:10px;">Step 1 — Let AI learn your writing style</h3>
+      <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:12px;">Paste 3–5 of your best emails, social media posts or WhatsApp messages into the prompt below and let AI build your writing profile. Then save the output as your custom instruction.</p>
+
+      <div class="sample-wrap">
+        <div class="sample-label">Prompt — Run in ChatGPT or Claude</div>
+        <div class="sample-body" id="ci-prompt-1">I am going to share 3–5 samples of my past writing (emails and WhatsApp messages to clients or social media posts). Please analyse them carefully and produce a Writing Profile that captures my natural communication style.
+
+The Writing Profile should cover:
+1. Tone and personality (e.g. warm, direct, formal, conversational)
+2. Sentence structure and length preferences
+3. How I open and close messages
+4. Vocabulary I tend to use or avoid
+5. How I explain complex financial concepts
+6. How I invite action without being pushy
+7. Any patterns unique to how I write
+
+Do NOT copy or reproduce any of my original messages — only capture the style patterns.
+
+Once you have produced the Writing Profile, format it clearly so I can paste it directly into my Custom Instructions. Before you start, ask me what this writing profile is for (WhatsApp, LinkedIn, Instagram, etc), and if there is anything I want to avoid in my writing? (e.g. emojis, em-dashes, hype words, jargon, clichés, overly formal language)
+
+Here are my writing samples:
+[Paste 3–5 emails, posts or WhatsApp messages here]</div>
+        <div class="sample-footer">
+          <button class="btn-copy btn" onclick="copyBlock('ci-prompt-1')">Copy Prompt</button>
+          <span class="copy-badge" id="badge-ci-prompt-1">Copied.</span>
+        </div>
+      </div>
+
+      <h3 style="font-size:15px;margin-bottom:10px;margin-top:20px;">Step 2 — Where to set your Custom Instructions</h3>
+      <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:12px;">Once you have your Writing Profile, paste it into your AI tool's custom instructions section:</p>
+
+      <ul class="steps-list">
+        <li><strong>ChatGPT:</strong> Click your profile icon → Settings → Personalisation → Custom Instructions → paste into "What would you like ChatGPT to know about you?" (Note that there is character limit for ChatGPT Custom Instructions)</li>
+        <li><strong>Claude:</strong> Go to claude.ai → Click your profile → Settings → Instructions for Claude → paste your Writing Profile and FA context there.</li>
+        <li><strong>Gemini:</strong> Click on the Settings & help (gear icon) menu, usually located near the bottom left or top right depending on your layout. Select Personal Intelligence (sometimes listed as Personal Context).Look for the Instructions for Gemini section and toggle it On. Click Add +, type in your persistent rules.</li>
+        <li>Test by starting a new chat and asking: "Who am I and what should you know about me?" — confirm it responds correctly before using it in client work.</li>
+      </ul>
+
+      <hr/>
+      <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:6px;">Paste your generated Custom Instructions here as a working draft:</label>
+      <textarea class="notepad" id="my-ci" rows="6" placeholder="Paste your AI-generated Writing Profile and Custom Instructions here. This is saved in your browser."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveSingle('my-ci','fm-ci-save')">Save</button>
+        <button class="btn btn-danger" onclick="clearSingle('my-ci')">Clear</button>
+        <span class="flash" id="fm-ci-save">✓ Saved!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PAGE 4: DAY IN THE LIFE ======================== -->
+<div class="page" id="page-dayinlife">
+
+  <!-- INFOGRAPHIC -->
+  <div class="card">
+    <div class="card-head"><h2>🗓️ A Financial Planner's Day with AI</h2></div>
+    <div class="card-body">
+      <div class="alert alert-info">Click any moment below to jump straight to that scenario. Each one includes context, a ready-to-use sample prompt, and a notepad for your reflections.</div>
+
+      <div class="infographic">
+        <div class="inf-col phase-morning" onclick="jumpTo('s1')">
+          <div class="inf-dot">1</div>
+          <div class="inf-time">8:30am</div>
+          <div class="inf-mini">Birthday<br>Messages</div>
+        </div>
+        <div class="inf-col phase-morning" onclick="jumpTo('s2')">
+          <div class="inf-dot">2</div>
+          <div class="inf-time">9:00am</div>
+          <div class="inf-mini">Social<br>Media Post</div>
+        </div>
+        <div class="inf-col phase-product" onclick="jumpTo('s3')">
+          <div class="inf-dot">3</div>
+          <div class="inf-time">9:30am</div>
+          <div class="inf-mini">New Product<br>Summary</div>
+        </div>
+        <div class="inf-col phase-prospect" onclick="jumpTo('s4')">
+          <div class="inf-dot">4</div>
+          <div class="inf-time">10:30am</div>
+          <div class="inf-mini">Client List<br>+ Outreach</div>
+        </div>
+        <div class="inf-col phase-meeting" onclick="jumpTo('s5')">
+          <div class="inf-dot">5</div>
+          <div class="inf-time">11:30am</div>
+          <div class="inf-mini">Objection<br>Roleplay</div>
+        </div>
+        <div class="inf-col phase-meeting" onclick="jumpTo('s6')">
+          <div class="inf-dot">6</div>
+          <div class="inf-time">2:00pm</div>
+          <div class="inf-mini">Post-Meeting<br>Notes</div>
+        </div>
+        <div class="inf-col phase-service" onclick="jumpTo('s7')">
+          <div class="inf-dot">7</div>
+          <div class="inf-time">3:00pm</div>
+          <div class="inf-mini">Portfolio<br>Overview</div>
+        </div>
+        <div class="inf-col phase-product" onclick="jumpTo('s8')">
+          <div class="inf-dot">8</div>
+          <div class="inf-time">3:45pm</div>
+          <div class="inf-mini">Product<br>Comparison</div>
+        </div>
+        <div class="inf-col phase-service" onclick="jumpTo('s9')">
+          <div class="inf-dot">9</div>
+          <div class="inf-time">4:30pm</div>
+          <div class="inf-mini">Claims<br>Inquiry</div>
+        </div>
+        <div class="inf-col phase-intel" onclick="jumpTo('s10')">
+          <div class="inf-dot">10</div>
+          <div class="inf-time">5:00pm</div>
+          <div class="inf-mini">Client<br>Inquiry</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="leg"><div class="leg-dot" style="background:#1a5fa8"></div>Morning Routine</div>
+        <div class="leg"><div class="leg-dot" style="background:#7b2d8b"></div>Prospecting</div>
+        <div class="leg"><div class="leg-dot" style="background:#c47a00"></div>Product Work</div>
+        <div class="leg"><div class="leg-dot" style="background:#1a7a4a"></div>Client Meetings</div>
+        <div class="leg"><div class="leg-dot" style="background:#b03060"></div>Client Servicing</div>
+        <div class="leg"><div class="leg-dot" style="background:#0d1f3c"></div>Market Intelligence</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <div class="tl-group" id="s1">
+    <div class="tl-time">8:30am — Morning Routine</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s1')">
+        <div class="sc-num" style="background:#1a5fa8;">1</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">Birthday Client Messages + Personalised Image</div>
+          <div class="sc-sub">Check who's celebrating today — send something personal and memorable</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-any">Any Gen AI</span>
+          <span class="tool-badge tool-chatgpt">ChatGPT (image)</span>
+        </div>
+        <div class="chevron" id="chev-s1">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s1">
+        <div class="context-box">Start every morning by checking your client list. Filter for today's birthdays and let AI craft a personalised WhatsApp message and a custom birthday image for each client - based on who they are, not just their name. The AI will draft the message first and wait for your confirmation before generating the image.</div>
+        <div class="alert alert-chatgpt">💡 <strong>Suggested tool:</strong> Use <strong>ChatGPT</strong> or <strong>Gemini</strong> for image generation. For message drafting, any Gen AI works. Fill in the client description block below for each client before submitting.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Birthday Message + Personalised Image</div>
+          <div class="sample-body" id="sp-s1">I am a Financial Planner in Singapore. I build genuine, long-term relationships with my clients and want every birthday touchpoint to feel personal and memorable - not like a mass blast.
+
+Client Description:
+[Provide a short description of the client. Example: "Client's name is David. He was born in 1974, so he is turning 52 this year. We have known each other for 12 years. He is a senior manager in logistics, enjoys golf on weekends, and is starting to think seriously about retirement."]
+
+---
+
+STEP 1 - Draft the WhatsApp Birthday Message
+
+Write one personalised birthday message for this client based on the description above.
+
+Guidelines:
+- Tone: playful but professional - warm enough to feel like it came from a friend, not a corporate template
+- Weave in a light, clever reference to their age or the milestone of turning [X] - something that acknowledges the number without making it awkward (e.g. turning 50 could reference the "golden era" or "half a century of wisdom")
+- Include one sentence that nods to something specific from their life - their career stage, a known interest, or where they are headed in life
+- Close with a natural, non-pushy line that reminds them you are around if they ever want to talk finances
+- Keep it under 80 words
+- WhatsApp format only - no headers, no bullet points, no sign-off titles
+- No emojis
+- No em-dashes - use a regular dash instead
+
+Once you have drafted the message, present it clearly and ask me: "Does this message look good to you? Confirm and I will create the birthday image."
+
+Do not proceed to the image until I confirm.
+
+---
+
+STEP 2 - Personalised Birthday Image (only after confirmation)
+
+Once I confirm the message, create a personalised birthday image for this client that I can send directly via WhatsApp.
+
+Guidelines:
+- Choose a visual style that fits the client's personality and life stage as described (e.g. a golf-themed design for a golf lover, or a sleek minimal look for a corporate executive)
+- Reference their age in a positive, celebratory way within the image (e.g. "Turning 52 never looked this good" or a subtle "Class of 1974" detail)
+- Include the text "Happy Birthday, [Client Name]!" as the main greeting in a clean, modern font - the name should feel like a natural part of the greeting, not an afterthought
+- Design should feel celebratory but not juvenile - this is someone I have a long-standing relationship with
+- Use warm, celebratory colours - gold, navy, warm tones work well, but adapt based on the client's personality and style
+- No firm name, no product references, no financial jargon
+- Optimised for WhatsApp sharing - clear and well-composed at small screen size
+
+---
+
+Constraints (apply to both steps):
+- Do not use emojis anywhere
+- Do not use em-dashes - use a regular dash if needed
+- Do not be generic - if the output could apply to any client, rewrite it</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s1')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s1">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s1" placeholder="What did you try? What worked well? Any adjustments?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s1')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s1')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s1">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="tl-group" id="s2">
+    <div class="tl-time">9:00am — Morning Routine</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s2')">
+        <div class="sc-num" style="background:#1a5fa8;">2</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">MAS-Compliant Social Media Post</div>
+          <div class="sc-sub">Stay visible, stay compliant — educate don't sell</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-any">Any Gen AI</span>
+        </div>
+        <div class="chevron" id="chev-s2">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s2">
+        <div class="context-box">Consistent social media presence builds trust and attracts referrals. But as a licensed FA, every post must comply with MAS Guidelines on Digital Prospecting. AI helps you produce compliant, engaging content in minutes — paste a URL, article, or topic and get a ready-to-post draft.</div>
+        <div class="alert alert-warn">⚠️ <strong>MAS reminder:</strong> Posts must clearly state your identity and role. No product solicitation. No return projections. Include a disclaimer that it is not financial advice.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Social Media Post</div>
+          <div class="sample-body" id="sp-s2">I am a Financial Planner at [Firm Name] in Singapore with [X] years of experience helping individuals and families make confident financial decisions.
+
+My goal is to create a professional, MAS-compliant social media post about a recent financial or insurance update to educate my audience and invite them to follow me.
+
+My audience is Singapore working professionals aged 30–50 who value clear, trustworthy financial information.
+
+Please include:
+- A brief, plain-English summary of the update (not technical)
+- Why it matters to working adults in Singapore
+- A non-salesy invitation: "Follow me for regular updates on what's happening in personal finance and insurance."
+- A disclaimer: "This post is for educational purposes only and does not constitute financial advice."
+- Suitable for LinkedIn or Facebook — under 150 words
+- Do NOT recommend any specific products, funds, or plans
+
+Use my Writing Profile as follows:
+"""[Paste your writing profile here if you have not set up Custom Instructions]"""
+
+Topic / URL:
+[Paste the article URL, or describe the topic — e.g. "CareShield Life premium changes 2025"]</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s2')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s2">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s2" placeholder="Try it with a real article or topic. What did the output look like?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s2')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s2')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s2">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="tl-group" id="s3">
+    <div class="tl-time">9:30am — Product Work</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s3')">
+        <div class="sc-num" style="background:#c47a00;">3</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">New Product Email → Quick Summary + Client Slides</div>
+          <div class="sc-sub">Turn a dense brochure into something you can present today</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-notebooklm">NotebookLM</span>
+          <span class="tool-badge tool-gemini">Gemini</span>
+          <span class="tool-badge tool-claude">Claude</span>
+        </div>
+        <div class="chevron" id="chev-s3">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s3">
+        <div class="context-box">A new product lands in your inbox. The brochure is 20 pages. You have a client meeting at 2pm. Use Gemini, Claude, or ChatGPT to upload and interrogate the document accurately, and turn the key points into a client-facing presentation.</div>
+        <div class="alert alert-notebooklm">📚 <strong>Try NotebookLM Too</strong> NotebookLM grounds every answer in the exact documents you upload — no hallucination, no made-up benefits. Perfect for product brochures and policy wordings where accuracy is non-negotiable.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Prompt 1 — Upload product brochure</div>
+          <div class="sample-body" id="sp-s3a">I am a Financial Planner in Singapore reviewing a new product brochure I have just uploaded.
+
+My goal is to extract key information accurately so I can present this product confidently to clients today.
+
+Please provide the following. Use plain text only - no markdown, no bold, no bullet symbols, no special formatting. Use numbered lists and line breaks only.
+
+1. Product Summary
+- Product name and issuing insurer or institution
+- Product type (e.g. whole life, term, ILP, endowment, CI, investment)
+- Who it is suitable for (age range, financial profile, needs)
+- Top 5 key benefits, stated exactly as in the document
+- Optional riders or add-ons available
+- Entry age and coverage or investment term
+- Premium or investment amount structure and payment term
+- Payout, maturity value, or projected returns (if stated)
+- Key exclusions, limitations, or risks
+- Anything an FA should flag before recommending or presenting
+
+2. Top 3 client profiles most likely to benefit, based only on the document
+
+Use ONLY information from the uploaded document. Do not add assumptions, generic insurance knowledge, or benefits not explicitly stated. Output in plain text only. I will be copying this into another AI tool.</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s3a')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s3a">Copied.</span>
+          </div>
+        </div>
+        <div class="sample-wrap" style="margin-top:12px;">
+          <div class="sample-label">Prompt 2 — Google Slides / PowerPoint</div>
+          <div class="sample-body" id="sp-s3b">I am a Financial Planner in Singapore preparing a client-facing presentation for a meeting today.
+
+Using the product summary above, create a complete, designed presentation I can use immediately.
+
+My audience has limited financial knowledge. Use plain English, no jargon, no sales language, no return guarantees.
+
+Create the following 7 slides:
+
+Slide 1: Why this matters now - use a relevant statistic or relatable scenario based on the product type (e.g. for CI: cancer diagnosis rates in Singapore; for investment: inflation eroding savings)
+
+Slide 2: What is [Product Name]? - plain English overview, 2 to 3 sentences
+
+Slide 3: Who is this for? - describe the ideal client profile
+
+Slide 4: Key benefits - 3 to 5 points, jargon-free, one line each
+
+Slide 5: How it works - simple step-by-step, maximum 4 steps
+
+Slide 6: Important things to know - honest summary of exclusions and key notes
+
+Slide 7: Next steps - warm, non-salesy close (e.g. "Let's explore if this fits your plan")
+
+Output format: Generate this as a Google Slides presentation / PowerPoint file I can download and use immediately. Use a clean, professional design with a consistent colour theme. No corporate logos. No product brochure imagery. No images required. Use designer fonts, creative layouts or diagrams where applicable.
+</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s3b')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s3b">Copied.</span>
+          </div>
+        </div>
+        <div class="sample-wrap" style="margin-top:12px;">
+          <div class="sample-label">Prompt 3 — Bonus: Single-File HTML Presentation (any Gen AI)</div>
+          <div class="sample-body" id="sp-s3c">I am a Financial Planner in Singapore preparing a client-facing presentation for a meeting today.
+
+Using the product summary generated from the initial message, create a complete single-file HTML presentation I can open in any browser immediately.
+
+Requirements for the HTML file:
+- Slides navigated by PREV / NEXT buttons and clickable dot indicators. This should be small and placed at the bottom right, and should not block any of the content nor should it cause the main body to be truncated.
+- Mimic the HTML file as though it is like ppt.
+- Keyboard arrow key navigation
+- Animated progress bar at the top
+- Smooth slide entrance animations (fade + slide up)
+- Staggered reveal animations for list items within each slide
+- Colour palette: navy (#0d1f3c), gold (#c9a84c), cream (#fdf8f0) - professional and warm
+- No images, no external image links - use text, layout, and colour only
+- Google Fonts allowed (Playfair Display for headings, DM Sans for body)
+- No corporate logos, no product brochure assets
+
+Slide structure:
+- Slide 1: Why this matters - relevant statistic or scenario based on product type
+- Slide 2: What is [Product Name]? - plain English overview with a 2x2 key facts grid
+- Slide 3: Who is this for? - 3 client profiles with icons
+- Slide 4: Key benefits - numbered list, 3 to 5 items
+- Slide 5: How it works - 4-step vertical timeline
+- Slide 6: Important things to know - honest exclusions and notes
+- Slide 7: Next steps - warm close, no sales language
+
+Tone: warm, clear, educational. No jargon. No return guarantees. No sales pressure.
+
+Output: a single complete downloadable HTML file only.</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s3c')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s3c">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s3" placeholder="Try uploading a brochure into NotebookLM. What surprised you?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s3')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s3')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s3">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="tl-group" id="s4">
+    <div class="tl-time">10:30am — Prospecting</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s4')">
+        <div class="sc-num" style="background:#7b2d8b;">4</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">Identify Top 10 Clients for New Product + Draft WhatsApp Outreach</div>
+          <div class="sc-sub">Smart prospecting from your existing book of clients</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-any">Any Gen AI</span>
+          <span class="tool-badge tool-chatgpt">ChatGPT</span>
+        </div>
+        <div class="chevron" id="chev-s4">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s4">
+        <div class="context-box">You've understood the product. Now: who in your existing client base would benefit most? Upload your client list (use the sample CSV provided) and let AI identify the top 10 matches — then draft a personalised WhatsApp message for each one based on their profile and current holdings.</div>
+        <div class="alert alert-warn">⚠️ <strong>Important:</strong> Do not upload real client data containing NRIC, policy numbers, or sensitive personal details to any external AI tool. Use anonymised or generalised data for this exercise.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Upload client CSV + product summary</div>
+          <div class="sample-body" id="sp-s4">I am a Financial Planner managing a client portfolio of 100 clients in Singapore.
+
+My goal is to identify the top 10 clients who are most likely to benefit from a new product I am about to introduce, and draft a personalised WhatsApp outreach message for each one.
+
+Here is the new product summary:
+[Paste product summary from Scenario 3 - NotebookLM output]
+
+Please:
+1. Review the client data I have uploaded
+2. Identify the top 10 clients most suited to this product based on: age, risk profile, marital status, current products held, income level, and any notes
+3. For each shortlisted client, explain in 1-2 sentences why they are a good fit
+4. Draft a personalised WhatsApp message for each client (under 80 words each) that:
+   - Opens with a warm, personal greeting (reference their name)
+   - Mentions you have something relevant to share that suits their profile (based on their individual characteristics)
+   - Invites them for a short 20-minute call or meeting. Do not say this literally - the phrasing should not read like a sales pitch.
+   - Feels genuine, not templated
+   - Does NOT mention product names, premiums, or any specific financial figures
+   - Is MAS-compliant - no solicitation language
+   - Do not use em-dashes. Where possible, avoid dashes entirely and use proper sentence structure instead.
+
+[Upload FA_Sample_Client_List.csv here]</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s4')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s4">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s4" placeholder="Which clients did AI select? Did the criteria make sense? Would you adjust the prompt?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s4')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s4')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s4">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="tl-group" id="s5">
+    <div class="tl-time">11:30am — Before the Meeting</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s5')">
+        <div class="sc-num" style="background:#1a7a4a;">5</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">Client Objection Prep + Roleplay</div>
+          <div class="sc-sub">Walk into every meeting ready for any pushback</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-any">Any Gen AI</span>
+        </div>
+        <div class="chevron" id="chev-s5">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s5">
+        <div class="context-box">Before a pitch meeting, practise with AI as your "difficult client." Generate the toughest objections, rehearse your responses, and even flip the roleplay — let AI be the FA while you play the client. This is how the best FAs prepare.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Objection Prep + Roleplay</div>
+          <div class="sample-body" id="sp-s5">I am a Financial Planner preparing for a product presentation meeting with a client later today.
+
+My goal is to:
+1. Anticipate the most realistic objections my client might raise
+2. Practise my responses through a roleplay simulation
+
+Here is the product I am presenting:
+[Paste product name and brief summary]
+
+My client's profile:
+[Paste relevant client details — age, risk profile, current products, concerns]
+
+Part 1 — Objection Preparation:
+Please list the 5 most likely objections this specific client would raise (based on their profile), and for each:
+- State the objection as the client would say it
+- Provide a suggested response I can use — empathetic, factual, non-pushy
+- Flag any compliance guardrails I should keep in mind
+
+Part 2 — Roleplay Simulation:
+Now please act as this client. Ask me what difficulty level I want:
+- Easy: 3 objections then conclude
+- Intermediate: 5 objections then conclude
+- Difficult: 8 objections then conclude
+
+During roleplay:
+- Respond as a realistic Singapore professional client would
+- If my answers are convincing, accept and move forward
+- If not, push back or raise a new concern
+- At the end, tell me what went well and what I could improve
+
+Start by asking me to select the difficulty level.</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s5')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s5">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s5" placeholder="Which objections did AI generate? Did the roleplay feel realistic? Notes on your responses?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s5')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s5')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s5">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="tl-group" id="s6">
+    <div class="tl-time">2:00pm — Post-Meeting</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s6')">
+        <div class="sc-num" style="background:#1a7a4a;">6</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">Post-Meeting Voice Note → WhatsApp Summary + Advisor Notes</div>
+          <div class="sc-sub">Never lose what was discussed — 5 minutes, fully documented</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-gemini">Gemini</span>
+          <span class="tool-badge tool-any">Any Gen AI</span>
+        </div>
+        <div class="chevron" id="chev-s6">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s6">
+        <div class="context-box">Right after the meeting, record a quick voice note capturing everything — client updates, concerns, what was agreed. Transcribe it (Gemini does this natively), then use AI to turn it into a client WhatsApp message, your internal meeting notes, and a follow-up task list.</div>
+        <div class="alert alert-gemini">💡 <strong>Try Google Gemini:</strong> Gemini can transcribe audio files directly. Record your voice note, upload to Gemini, and paste this prompt. Alternatively, use any transcription app and paste the text.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Paste or upload voice note transcript</div>
+          <div class="sample-body" id="sp-s6">I am a Financial Planner in Singapore. I have just completed a client policy review meeting and recorded a short voice note immediately afterwards.
+
+My goal is to turn this voice note into three outputs:
+1. A client-friendly WhatsApp summary message
+2. My internal advisor meeting notes
+3. A follow-up task list with dates
+
+Output 1 — Client WhatsApp Message:
+- Warm, friendly tone — like a message from a trusted advisor
+- Short (under 100 words) and easy to read on mobile
+- Summarise only the key takeaways and agreed next steps
+- No jargon, no product recommendations
+- End with a reassuring close (e.g. "I'll be in touch by [date] with the next steps")
+
+Output 2 — Advisor Meeting Notes (for my records):
+- Factual summary of client's life updates and concerns discussed
+- Products reviewed or mentioned
+- Any changes to client's situation (job, family, health)
+- Key flags or follow-up items
+
+Output 3 — Follow-Up Task List:
+- List every action item agreed in the meeting
+- Attach the deadline for each
+- Note who is responsible (me or client)
+
+Tone for WhatsApp: warm and conversational.
+Tone for internal notes: factual and organised.
+
+Here is my voice note / transcript:
+[Paste your transcript or upload audio to Gemini]</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s6')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s6">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s6" placeholder="Try recording a short mock voice note and running this prompt. What did it produce?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s6')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s6')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s6">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div class="tl-group" id="s7">
+    <div class="tl-time">3:00pm — Client Servicing</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s7')">
+        <div class="sc-num" style="background:#b03060;">7</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">Policy Summary & Portfolio Overview</div>
+          <div class="sc-sub">From scattered policy documents to a clean overview — in minutes</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-notebooklm">NotebookLM</span>
+          <span class="tool-badge tool-any">Any Gen AI</span>
+        </div>
+        <div class="chevron" id="chev-s7">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s7">
+        <div class="context-box">A client holds 5 policies across 3 insurers. You're preparing for their annual review. Upload all policy documents to NotebookLM to extract everything accurately — then use any Gen AI to generate a formatted Excel portfolio summary with totals, gap analysis, and opening talking points.</div>
+        <div class="alert alert-notebooklm">📚 <strong>Why NotebookLM?</strong> When you need to extract accurate figures from real policy documents, NotebookLM quotes directly from the source. No invented numbers, no hallucinated benefits.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Prompt 1 — Run in NotebookLM (upload all policy documents first)</div>
+          <div class="sample-body" id="sp-s7">I am a Financial Planner in Singapore preparing for a comprehensive annual portfolio review.
+
+Review all uploaded policy documents and extract the following in plain text only. No markdown, no bold, no table symbols, no bullet symbols. Use numbered lists and line breaks only. I will be pasting this into another tool to format.
+
+For each policy found, extract:
+1. Policy name
+2. Insurer
+3. Policy number
+4. Policy type - Whole Life, Term, ILP, Endowment, H&S, CI, PA, or other
+5. Coverage start date and end date. For Whole Life, ignore the end date and write Whole Life.
+6. For Whole Life policies, if there are base cover and additional cover or multiplier that are separated, add them together. If base cover is 100K and additional cover is 200K, state 300K.
+7. Premium amount and frequency (monthly or annual)
+8. Whether premium is cash, Medisave, or both - and the split if stated
+9. Sum assured for each of these separately if stated: Death or TPD, Critical Illness, Early CI, Hospitalisation, Income Protection, Personal Accident, Long Term Care
+10. Any riders attached and their benefit amounts
+11. Take note of the following insurer name changes:
+    - Aviva is now Singlife
+    - AXA is now HSBC Life
+    - Asia Life is now Tokio Marine Life
+
+After listing all policies, add a section called GAPS AND OVERLAPS where you note any protection areas with no coverage, and any benefits that appear duplicated across policies.
+
+Then add a section called REVIEW NOTES with 5 plain sentences I can use to open the client meeting.
+
+Use ONLY information from the uploaded documents. If a field is not found, write "not stated". Do not estimate or assume any figures.
+
+Additional context: [Add notes here - e.g. "Document 3 is a schedule of benefits only, not a full policy document"]</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s7')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s7">Copied.</span>
+          </div>
+        </div>
+        <div class="sample-wrap" style="margin-top:12px;">
+          <div class="sample-label">Prompt 2 — Generate Excel Portfolio Summary (any Gen AI)</div>
+          <div class="sample-body" id="sp-s7b">I have extracted raw policy data from a client's insurance portfolio. Please create a downloadable Excel file (.xlsx) with the following exact specifications.
+
+Sheet setup:
+- Sheet name: Portfolio Summary
+- Set the entire sheet background to white so no default grey gridlines appear
+
+Columns in this exact order:
+Policy Name | Insurer | Policy Number | Policy Type | Start Date | End Date | Premium Frequency | Annual Premium Cash | Annual Premium Medisave | Death/TPD | Critical Illness | Early CI | Hospitalisation | Income Protection | Personal Accident | Long Term Care
+
+Column widths:
+- Policy Name column (Column A): 222 pixels wide
+- All other columns (Column B onwards): 87 pixels wide
+
+Header row formatting:
+- Row height: 46 pixels
+- Bold text
+- Navy background (#0d1f3c), white text
+- White borders, 1 point, all around every header cell
+- Horizontal alignment: center for all header cells
+- Vertical alignment: top
+- Text wrap: on
+
+Data row formatting:
+- Text wrap: on for every cell - this is mandatory
+- Vertical alignment: top for every cell - this is mandatory
+- White background for all data cells
+- Black borders, 1 point, all around every data cell
+- Column A (Policy Name): left aligned horizontally
+- Column B onwards: center aligned horizontally for all cells in all data rows
+
+Date format:
+- Start Date and End Date columns: format all date values as dd/mm/yyyy
+- Apply this as the Excel cell format, not just as text
+
+Number formats:
+- Annual Premium Cash and Annual Premium Medisave: currency, 2 decimal places, SGD symbol, e.g. $3,682.40
+- All coverage columns (Death/TPD through Long Term Care): currency, 0 decimal places, SGD symbol, e.g. $240,000
+
+TOTAL row:
+- Label the last row "TOTAL" in the Policy Name cell
+- Entire TOTAL row to be bold
+- White background, black borders 1 point all around, same as data rows
+- Column A: left aligned. Column B onwards: center aligned
+- Vertical alignment: top. Text wrap: on
+- For Annual Premium Cash, Annual Premium Medisave, and all coverage columns, insert Excel SUM formulas referencing all data rows above - not hardcoded values
+- Same number formats as data rows for premium and coverage cells
+- Leave all other cells in the TOTAL row blank
+
+Data:
+- Populate one row per policy from the extracted data below
+- Leave cells blank if data was not found
+- Do not add or estimate any figures not present in the input
+
+After the Excel file, provide Output 2 as clean plain text:
+- Coverage Gap Analysis: numbered list of under-covered or missing protection areas, and any overlapping benefits
+- Review Notes: 5 plain sentences I can use to open the client meeting
+
+Here is the extracted data: [Paste NotebookLM output here]</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s7b')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s7b">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s7" placeholder="Try uploading sample policy documents. How accurate was the consolidation?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s7')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s7')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s7">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S8 -->
+  <div class="tl-group" id="s8">
+    <div class="tl-time">3:45pm — Product Work</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s8')">
+        <div class="sc-num" style="background:#c47a00;">8</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">Product Comparison + Client Recommendation Slides</div>
+          <div class="sc-sub">Compare 3 plans side-by-side and turn it into a presentation</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-chatgpt">ChatGPT</span>
+          <span class="tool-badge tool-gemini">Gemini</span>
+          <span class="tool-badge tool-claude">Claude</span>
+        </div>
+        <div class="chevron" id="chev-s8">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s8">
+        <div class="context-box">A client wants to compare 3 PA/CI/savings plans before deciding. Use AI to extract accurate benefit comparisons from each brochure, then turn that into polished client-ready slides.</div>
+        <div class="alert alert-info">💡 <strong>Presentation tool options:</strong><br>
+        • <strong>ChatGPT @Canva</strong> — type @Canva in ChatGPT to generate slides directly inside Canva<br>
+        • <strong>Gemini</strong> — can export to Google Slides natively<br>
+        • <strong>Claude</strong> — generates a detailed slide outline you can paste into Canva or PowerPoint</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt – upload all 3 brochures</div>
+          <div class="sample-body" id="sp-s8a">I am a Financial Advisor in Singapore who helps clients compare insurance plans and make informed decisions using clear, simple explanations.
+
+My goal is to compare three Personal Accident (PA) plans and create a client-friendly presentation to help my client understand the options and decide which plan best fits their needs.
+The presentation is for a client with limited insurance knowledge who prefer simple explanations, clear comparisons, and visual clarity. 
+
+Step 1 – Clarification (Ask Before Proceeding)
+Before you start the comparison, please ask me:
+1.	Which tier or variant of each PA plan should be used for comparison (if the plans have multiple tiers)? 
+2.	What is the client’s age (to determine the correct premium)?
+3.	What is the client's occupation to determine the occupation class.
+Only proceed once I’ve answered these questions.
+
+Step 2 – Benefit Comparison Table
+After receiving the information, review the three attached PA plans and create a benefit comparison table that includes:
+•	Plan name
+•	Insurer
+•	Type / tier of plan
+•	Annual premium (based on client’s age)
+•	Accidental death benefit
+•	Permanent disability benefit
+•	Medical reimbursement (if any), including its sub-limits (e.g. TCM)
+•	Other key benefits (e.g. daily allowance, fractures, mobility aids, etc.)
+•	Key limitations or notes
+Use only information from the provided documents. Do not assume or create benefits that are not stated.
+
+Step 3 – Understand Client Needs
+Once the comparison table is completed, ask me:
+What are the client’s main concerns or priorities?
+(e.g. higher coverage, affordability, medical reimbursement, work-related risks, lifestyle activities)
+Wait for my response before proceeding.
+
+Step 4 – Create Client Presentation Slides (Content Only)
+After receiving the client’s needs, create content for 4 presentation slides:
+
+Slide 1 – What Is a Personal Accident Plan?
+What a PA plan typically covers
+Why it is important
+Use simple, everyday language
+
+Slide 2 – PA Plan Comparison
+A simplified comparison table showing benefits and premiums for the three plans
+
+Slide 3 – Client’s Needs Summary
+Summarise the client’s needs based on the discussion
+Use bullet points
+
+Slide 4 – Recommended Plan & Rationale
+Highlight the recommended plan
+Explain clearly how it aligns with the client’s needs
+Avoid sales language or guarantees 
+
+Ask me for confirmation and wait for my response before proceeding.
+
+Step 5 – Create Presentation Slides (Design + Format)
+Output format: Generate this as a downloadable Google Slides presentation / PowerPoint file I can download and use immediately. 
+Use a clean, professional design with a consistent colour theme. Do not use any corporate logos. Do not use product brochure imagery. 
+No images required. Use designer fonts, creative layouts or diagrams where applicable.
+Ensure that the information do not truncate or get cut off in the slides. If necessary, adjust the layout to fit all content clearly. 
+The presentation should be visually appealing and easy for a client with limited insurance knowledge to understand.
+</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s8a')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s8a">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s8" placeholder="Which presentation tool did you prefer — ChatGPT, Gemini, or Claude? What were the differences?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s8')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s8')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s8">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S9 -->
+  <div class="tl-group" id="s9">
+    <div class="tl-time">4:30pm — Client Servicing</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s9')">
+        <div class="sc-num" style="background:#b03060;">9</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">Post-Sale: Client Claims Inquiry from Policy Document</div>
+          <div class="sc-sub">Answer fast, answer accurately — without reading 40 pages</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-notebooklm">NotebookLM</span>
+        </div>
+        <div class="chevron" id="chev-s9">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s9">
+        <div class="context-box">A client messages you on WhatsApp: "Am I covered if I need to be hospitalised for my pregnancy?" The policy wording is 45 pages. Use NotebookLM to get an accurate, cited answer from the exact document — and draft a clear WhatsApp reply for the client.</div>
+        <div class="alert alert-notebooklm">📚 <strong>NotebookLM strength:</strong> For claims and coverage questions, accuracy is everything. NotebookLM tells you exactly which page and section the answer comes from. Never guess — always ground your answer in the document.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Upload policy wording to NotebookLM</div>
+          <div class="sample-body" id="sp-s9">I am a Financial Planner servicing a client who has a question about their policy coverage.
+
+My goal is to find accurate answers to my client's questions directly from the policy document, and then draft a clear, client-friendly WhatsApp response.
+
+Please do the following:
+
+Step 1 — Extract the Answer:
+Review the uploaded policy document and answer the client's question below. For each answer:
+- Quote the exact clause or section that supports the answer
+- Include the page number or section number
+- Explain what it means in plain English
+- If there are conditions, waiting periods, or exclusions that apply — state them clearly
+- Do NOT generate information not found in the document
+
+Client's question:
+[e.g. "I want to know if I am covered for hospitalisation due to pregnancy. I may need a C-section due to accreta placenta."]
+
+Step 2 — Draft a WhatsApp Reply for my Client:
+Based on the answer from the policy document, draft a WhatsApp message that:
+- Summarises the coverage position clearly and honestly
+- References the relevant section/page (so the client can verify)
+- Explains any conditions or exclusions in plain English
+- Advises next steps (e.g. contact insurer's claims team, submit documents)
+- Is warm and reassuring in tone — the client may be anxious
+- Under 150 words
+
+Here is the policy document:
+[Upload policy wording PDF to NotebookLM]</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s9')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s9">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s9" placeholder="Try a real claims question from a policy you have. Was the answer accurately cited?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s9')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s9')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s9">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S10 -->
+  <div class="tl-group" id="s10">
+    <div class="tl-time">5:00pm — Client Inquiry</div>
+    <div class="scenario">
+      <div class="scenario-header" onclick="toggleScenario('body-s10')">
+        <div class="sc-num" style="background:#0d1f3c;">10</div>
+        <div class="sc-title-wrap">
+          <div class="sc-title">Client WhatsApp: "Will this news affect my policy / investments?"</div>
+          <div class="sc-sub">Turn market anxiety into a confident, calm advisor response</div>
+        </div>
+        <div class="sc-tools">
+          <span class="tool-badge tool-any">Any Gen AI</span>
+        </div>
+        <div class="chevron" id="chev-s10">▼</div>
+      </div>
+      <div class="scenario-body" id="body-s10">
+        <div class="context-box">A client forwards you a news article or asks about something they saw online: "I read that US markets dropped 3%. My ILP — should I be worried?" This happens constantly. AI helps you draft a calm, factual, reassuring reply in seconds — no guarantees, no panic, just clarity.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Draft client WhatsApp response to news inquiry</div>
+          <div class="sample-body" id="sp-s10">I am a Financial Planner in Singapore. A client has just messaged me on WhatsApp asking about a piece of news they saw, and how it might affect their policy or investments.
+
+My goal is to draft a calm, factual, and reassuring WhatsApp reply that explains what happened and puts it in context — without making predictions or guarantees.
+
+My client is a [brief profile — e.g. "38-year-old professional with an ILP, moderate risk profile, invested since 2019"]. They tend to get anxious when markets move significantly.
+
+Please draft a WhatsApp reply that:
+- Acknowledges their concern warmly
+- Explains in plain English what happened in the market or with this news
+- Explains why short-term market movements are normal and expected
+- Reassures them with a long-term perspective — without making promises
+- Suggests a brief 10-minute call if they want to talk it through
+- Under 150 words
+- No jargon, no financial projections, no product names
+
+The news / article / question my client sent:
+[Paste the client's WhatsApp message, article title, or URL here]
+
+Their current holdings (if relevant):
+[e.g. "Holds an ILP with Fund A and Fund B, started 5 years ago"]</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-s10')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-s10">Copied.</span>
+          </div>
+        </div>
+        <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-top:14px;">My notes:</label>
+        <textarea class="notepad" id="np-s10" placeholder="Think of a real client inquiry you've received. How would AI's response compare to what you wrote?"></textarea>
+        <div class="btn-row"><button class="btn btn-primary" onclick="saveNotepad('np-s10')">Save Note</button><button class="btn btn-danger" onclick="clearNotepad('np-s10')">Clear</button><button class="btn btn-secondary" onclick="backToTop()">Back to Top</button><span class="flash" id="fm-np-s10">✓ Saved!</span></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end dayinlife -->
+
+<!-- ======================== PAGE 5: MARKET UPDATES ======================== -->
+<div class="page" id="page-markets">
+  <div class="card">
+    <div class="card-head"><h2>📊 Market Updates & Financial Intelligence</h2></div>
+    <div class="card-body">
+      <div class="alert alert-info">These prompts help you stay on top of what's happening — and translate market movements into plain-English updates your clients will actually read and appreciate.</div>
+
+      <div class="market-section">
+        <h3 style="font-size:15px;margin-bottom:10px;">📅 Weekly Market Update + Schedule Update</h3>
+        <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:12px;">Every Friday or Monday, pull together a weekly market snapshot covering Singapore updates and global market moves, formatted so it is ready to share with clients. Use ChatGPT (with web browsing) or Gemini. Then use ChatGPT's scheduling feature to set this up as an automatic weekly task.</p>
+        <div class="alert alert-chatgpt">💡 <strong>ChatGPT Scheduling tip:</strong> After generating the first update, type: "Please schedule this to run automatically every Monday at 9am." ChatGPT will set up a recurring task in your account.</div>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Weekly Market Update (use ChatGPT with browsing or Gemini)</div>
+          <div class="sample-body" id="sp-mkt0">You are a professional financial markets and insurance research assistant supporting a Financial Planner in Singapore.
+
+Your task is to produce a concise, client-relevant weekly market update.
+
+Time Scope (strict): Use only news published in the past 7 calendar days. Do NOT include older articles.
+
+Structure the output into TWO sections:
+
+SECTION 1 — Singapore Updates
+Focus: developments that may affect insurance policies, healthcare financing, CPF, MAS regulations, local investments.
+Approved sources: MAS, LIA, MOH, CPF Board, Straits Times, Channel NewsAsia, Business Times.
+Select the top 3–5 most relevant updates only.
+
+SECTION 2 — Global Market Updates
+Focus: equity/bond markets, interest rates, inflation, central bank decisions, currency movements.
+Approved sources: Reuters, CNBC, Bloomberg, major central banks.
+Select the top 3–5 most relevant updates only.
+
+For EACH news item, use this format exactly:
+📌 [Headline]
+What happened: [1 short paragraph — factual, plain English]
+Why it matters to clients: [How it affects insurance planning or investments — no predictions]
+Source & Date: [Publication + date]
+Read more: [URL]
+
+Tone: clear, calm, professional. Readable in under 5 minutes. Suitable for sharing with clients.
+
+Bonus: After generating the update, ask me if I'd like to schedule this to run automatically every Monday at 9am.</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-mkt0')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-mkt0">Copied.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-section">
+        <h3 style="font-size:15px;margin-bottom:10px;">🔍 Explain Investment Performance to Clients</h3>
+        <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:12px;">When a client calls worried about why their ILP dropped — use this prompt to draft a clear, jargon-free explanation that reassures without over-promising.</p>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Market movement explanation</div>
+          <div class="sample-body" id="sp-mkt1">I am a Financial Planner explaining recent investment performance to a client in plain language.
+
+My goal is to draft a factual, reassuring explanation of what happened in the market and why their portfolio value may have moved.
+
+My client holds:
+[Product or fund name — e.g. "An ILP with Global Equity and Asia Bond funds"]
+
+The recent situation:
+[Describe the market event — or paste a URL to a recent article]
+
+Please draft an explanation that:
+1. Explains simply what happened in the market
+2. Why portfolio values fluctuate — and why this is normal
+3. A long-term perspective grounded in investing principles (e.g. time in market vs timing the market)
+4. What, if anything, the client should or shouldn't do right now
+5. A reassuring close that keeps the door open for a call
+
+Do NOT make predictions, return projections, or guarantee anything.
+Keep it under 200 words. Suitable for email or WhatsApp. Calm and factual tone.</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-mkt1')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-mkt1">Copied.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="market-section">
+        <h3 style="font-size:15px;margin-bottom:10px;">📚 Quickly Understand a Regulatory Update</h3>
+        <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:12px;">A new MAS circular, CPF change, or LIA update lands in your inbox. Use this prompt to get a fast, FA-relevant summary before your next client meeting.</p>
+        <div class="sample-wrap">
+          <div class="sample-label">Sample Prompt — Regulatory/policy update summary</div>
+          <div class="sample-body" id="sp-mkt2">I am a Financial Planner in Singapore. I need to quickly understand a new regulatory or policy update and its implications for my clients.
+
+Please summarise this update for me with:
+1. What changed (in plain English — 2–3 sentences)
+2. Who is affected (which client profiles should I prioritise discussing this with?)
+3. What it means for insurance planning / CPF / investments
+4. What I should do or say to clients about this
+5. Any action items for me as their FA
+
+Keep it concise — I need to brief myself in under 3 minutes before a meeting.
+
+Here is the update:
+[Paste URL or text of the circular/announcement]</div>
+          <div class="sample-footer">
+            <button class="btn-copy btn" onclick="copyBlock('sp-mkt2')">Copy Prompt</button>
+            <span class="copy-badge" id="badge-mkt2">Copied.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-warn" style="margin-top:8px;">💡 <strong>Tip:</strong> For market updates requiring real-time web data, use <strong>ChatGPT</strong> (with browsing enabled) or <strong>Gemini</strong>. For updates from documents you already have, use <strong>NotebookLM</strong> or any Gen AI.</div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PAGE 6: MY NOTES ======================== -->
+<div class="page" id="page-mynotes">
+  <div class="card">
+    <div class="card-head"><h2>📋 My Saved Notes</h2></div>
+    <div class="card-body">
+      <div class="alert alert-success">✅ Your notes are saved in this browser. They will persist as long as you use the same browser and device, and haven't cleared your browser data.</div>
+      <div id="all-notes-display"></div>
+      <hr/>
+      <label style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:6px;">Free notes — anything else from today's workshop:</label>
+      <textarea class="notepad" id="free-notes" rows="6" placeholder="Anything you want to remember, try, or follow up on after the workshop..."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveSingle('free-notes','fm-free-notes')">Save Notes</button>
+        <button class="btn btn-danger" onclick="clearSingle('free-notes')">Clear</button>
+        <span class="flash" id="fm-free-notes">✓ Saved!</span>
+      </div>
+      <hr/>
+      <button class="btn btn-secondary" onclick="exportAll()" style="width:100%;justify-content:center;display:flex;">📤 Export All Notes to Clipboard</button>
+      <div style="font-size:12px;color:var(--ink-3);margin-top:6px;text-align:center;">Copies everything to your clipboard — paste into an email or notes app.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PREFIX = 'fa_ws_';
+const STORE = {
+  get(k){ try{ return localStorage.getItem(PREFIX+k)||''; }catch(e){ return ''; } },
+  set(k,v){ try{ localStorage.setItem(PREFIX+k,v); }catch(e){} }
+};
+
+function showPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.nav-btn').forEach(b=>{
+      if(b.textContent.toLowerCase().includes(id.toLowerCase())) b.classList.add('active');
+    });
+  }
+  window.scrollTo(0,0);
+}
+
+let currentElem = null;
+function showElem(letter, btn){
+  document.querySelectorAll('.elem-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.poser-tab').forEach(b=>{
+    ['P','O','S','E','R'].forEach(l=>b.classList.remove('active-'+l));
+  });
+  document.getElementById('ep-'+letter).classList.add('active');
+  const tb = document.getElementById('tab-'+letter);
+  if(tb) tb.classList.add('active-'+letter);
+  ['P','O','S','E','R'].forEach((l,i)=>{
+    const pd = document.getElementById('ppd-'+l);
+    const ln = document.getElementById('ppln-'+l);
+    const letters = ['P','O','S','E','R'];
+    const idx = letters.indexOf(letter);
+    if(i <= idx){ pd.classList.add('done-'+l); } else { pd.classList.remove('done-P','done-O','done-S','done-E','done-R'); }
+    if(ln && i < idx){ ln.classList.add('done'); } else if(ln){ ln.classList.remove('done'); }
+  });
+  currentElem = letter;
+}
+
+function saveNote(letter){
+  STORE.set('poser_'+letter, document.getElementById('note-'+letter).value);
+  flash('fm-'+letter);
+}
+function clearNote(letter){
+  document.getElementById('note-'+letter).value='';
+  STORE.set('poser_'+letter,'');
+}
+
+function liveUpdate(){
+  const P=document.getElementById('mp-P').value.trim();
+  const O=document.getElementById('mp-O').value.trim();
+  const S=document.getElementById('mp-S').value.trim();
+  const E=document.getElementById('mp-E').value.trim();
+  const R=document.getElementById('mp-R').value.trim();
+  const box=document.getElementById('compiled-prompt');
+  if(!P&&!O&&!S&&!E&&!R){ box.innerHTML='<span class="prompt-placeholder">Start filling in the fields above — your prompt will appear here automatically.</span>'; return; }
+  let out='';
+  if(P) out+='[Persona]\n'+P+'\n\n';
+  if(O) out+='[Objective]\n'+O+'\n\n';
+  if(S) out+='[Segment]\n'+S+'\n\n';
+  if(E) out+='[Essentials]\n'+E+'\n\n';
+  if(R) out+='[Relatability]\n'+R;
+  box.textContent=out.trim();
+  ['mp-P','mp-O','mp-S','mp-E','mp-R','my-task'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) STORE.set(id, el.value);
+  });
+}
+
+function copyCompiled(){
+  const txt=document.getElementById('compiled-prompt').textContent;
+  if(!txt||txt.includes('Start filling')) return;
+  navigator.clipboard.writeText(txt).then(()=>flash('fm-copy'));
+}
+
+function saveMyPrompt(){
+  const task=document.getElementById('my-task').value.trim()||'Untitled prompt';
+  const txt=document.getElementById('compiled-prompt').textContent;
+  if(!txt||txt.includes('Start filling')) return;
+  const prompts=JSON.parse(STORE.get('saved_prompts')||'[]');
+  prompts.unshift({task,text:txt,date:new Date().toLocaleDateString()});
+  STORE.set('saved_prompts',JSON.stringify(prompts));
+  renderSavedPrompts();
+  flash('fm-save');
+}
+
+function renderSavedPrompts(){
+  const prompts=JSON.parse(STORE.get('saved_prompts')||'[]');
+  const wrap=document.getElementById('saved-prompts-wrap');
+  const list=document.getElementById('saved-prompts-list');
+  if(!prompts.length){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  list.innerHTML=prompts.map((p,i)=>`
+    <div class="saved-card">
+      <div class="saved-card-top">
+        <div class="saved-card-title">${p.task}</div>
+        <div class="saved-card-date">${p.date}</div>
+      </div>
+      <div class="saved-card-preview">${p.text.substring(0,120)}...</div>
+      <div class="saved-card-btns">
+        <button class="btn btn-copy" onclick="copyPrompt(${i})">Copy</button>
+        <button class="btn btn-danger" onclick="deletePrompt(${i})">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+function copyPrompt(i){
+  const prompts=JSON.parse(STORE.get('saved_prompts')||'[]');
+  if(prompts[i]) navigator.clipboard.writeText(prompts[i].text);
+}
+
+function deletePrompt(i){
+  const prompts=JSON.parse(STORE.get('saved_prompts')||'[]');
+  prompts.splice(i,1);
+  STORE.set('saved_prompts',JSON.stringify(prompts));
+  renderSavedPrompts();
+}
+
+function clearAll(){
+  ['mp-P','mp-O','mp-S','mp-E','mp-R','my-task'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){ el.value=''; STORE.set(id,''); }
+  });
+  document.getElementById('compiled-prompt').innerHTML='<span class="prompt-placeholder">Start filling in the fields above — your prompt will appear here automatically.</span>';
+}
+
+function toggleScenario(id){
+  const body=document.getElementById(id);
+  const num=id.replace('body-s','');
+  const chev=document.getElementById('chev-s'+num);
+  const isOpen=body.classList.contains('open');
+  // Close all open scenarios first (accordion behaviour)
+  for(let i=1;i<=10;i++){
+    const b=document.getElementById('body-s'+i);
+    const c=document.getElementById('chev-s'+i);
+    if(b){ b.classList.remove('open'); }
+    if(c){ c.classList.remove('open'); }
+  }
+  // If it wasn't open, open it now
+  if(!isOpen){
+    body.classList.add('open');
+    if(chev) chev.classList.add('open');
+  }
+}
+
+function jumpTo(id){
+  const body=document.getElementById('body-'+id);
+  const num=id.replace('s','');
+  const chev=document.getElementById('chev-s'+num);
+  // Close all first
+  for(let i=1;i<=10;i++){
+    const b=document.getElementById('body-s'+i);
+    const c=document.getElementById('chev-s'+i);
+    if(b) b.classList.remove('open');
+    if(c) c.classList.remove('open');
+  }
+  if(body){ body.classList.add('open'); if(chev) chev.classList.add('open'); }
+  const el=document.getElementById(id);
+  if(el){ setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50); }
+}
+
+function saveSingle(id, flashId){
+  STORE.set(id, document.getElementById(id).value);
+  flash(flashId);
+}
+
+function clearSingle(id){
+  const el=document.getElementById(id);
+  if(el){ el.value=''; STORE.set(id,''); }
+}
+
+function saveNotepad(id){
+  STORE.set(id, document.getElementById(id).value);
+  const fm='fm-np-'+id.replace('np-','');
+  flash(fm);
+}
+
+function clearNotepad(id){
+  const el=document.getElementById(id);
+  if(el){ el.value=''; STORE.set(id,''); }
+}
+
+function backToTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copyBlock(id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  navigator.clipboard.writeText(el.textContent).then(()=>{
+    const foot=el.closest('.sample-wrap');
+    if(foot){ const badge=foot.querySelector('.copy-badge'); if(badge){ badge.style.display='inline'; setTimeout(()=>badge.style.display='none',2000); } }
+  });
+}
+
+function flash(id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.style.display='inline';
+  setTimeout(()=>el.style.display='none',2000);
+}
+
+function toggleExample(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+const NOTE_SECTIONS=[
+  {key:'poser_P',label:'POSER — P (Persona)'},
+  {key:'poser_O',label:'POSER — O (Objective)'},
+  {key:'poser_S',label:'POSER — S (Segment)'},
+  {key:'poser_E',label:'POSER — E (Essentials)'},
+  {key:'poser_R',label:'POSER — R (Relatability)'},
+  {key:'my-ci',label:'My Custom Instructions'},
+  {key:'np-s1',label:'Scenario 1 — Birthday Messages'},
+  {key:'np-s2',label:'Scenario 2 — Social Media Post'},
+  {key:'np-s3',label:'Scenario 3 — New Product Summary'},
+  {key:'np-s4',label:'Scenario 4 — Client List + Outreach'},
+  {key:'np-s5',label:'Scenario 5 — Objection Roleplay'},
+  {key:'np-s6',label:'Scenario 6 — Post-Meeting Notes'},
+  {key:'np-s7',label:'Scenario 7 — Portfolio Overview'},
+  {key:'np-s8',label:'Scenario 8 — Product Comparison'},
+  {key:'np-s9',label:'Scenario 9 — Claims Inquiry'},
+  {key:'np-s10',label:'Scenario 10 — Client Inquiry Response'},
+  {key:'free-notes',label:'Free Notes'},
+];
+
+function renderNotes(){
+  const el=document.getElementById('all-notes-display');
+  let html='';
+  let any=false;
+  NOTE_SECTIONS.forEach(s=>{
+    const v=STORE.get(s.key);
+    if(v){ html+=`<div class="notes-display-block"><div class="notes-display-label">${s.label}</div><div class="notes-display-val">${v}</div></div>`; any=true; }
+  });
+  if(!any) html='<div class="alert alert-info">No notes saved yet. Go through the workshop sections and save your reflections — they\'ll all appear here.</div>';
+  el.innerHTML=html;
+}
+
+function exportAll(){
+  let out='AI FOR FINANCIAL PLANNERS — MY WORKSHOP NOTES\n';
+  out+='Exported: '+new Date().toLocaleString()+'\n\n';
+  NOTE_SECTIONS.forEach(s=>{ const v=STORE.get(s.key); if(v) out+=s.label+':\n'+v+'\n\n'; });
+  const saved=JSON.parse(STORE.get('saved_prompts')||'[]');
+  if(saved.length){ out+='\nSAVED PROMPTS:\n'; saved.forEach((p,i)=>{ out+=`${i+1}. ${p.task} (${p.date})\n${p.text}\n\n`; }); }
+  navigator.clipboard.writeText(out).then(()=>alert('All notes copied to clipboard!'));
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded',()=>{
+  // Restore POSER notes
+  ['P','O','S','E','R'].forEach(l=>{
+    const el=document.getElementById('note-'+l);
+    if(el) el.value=STORE.get('poser_'+l);
+  });
+  // Restore Build My Prompt
+  ['mp-P','mp-O','mp-S','mp-E','mp-R','my-task'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){ el.value=STORE.get(id); }
+  });
+  liveUpdate();
+  // Restore CI
+  const ci=document.getElementById('my-ci');
+  if(ci) ci.value=STORE.get('my-ci');
+  // Restore scenario notepads
+  for(let i=1;i<=10;i++){
+    const el=document.getElementById('np-s'+i);
+    if(el) el.value=STORE.get('np-s'+i);
+  }
+  // Restore free notes
+  const fn=document.getElementById('free-notes');
+  if(fn) fn.value=STORE.get('free-notes');
+  // Render saved prompts
+  renderSavedPrompts();
+  // Show first POSER element
+  showElem('P',document.getElementById('tab-P'));
+  // Init notes page observer
+  document.querySelectorAll('.nav-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{ if(btn.textContent.includes('Notes')) renderNotes(); });
+  });
+  // Boot watermark system
+  _wm.init();
+});
+
+// ── WATERMARK SYSTEM ────────────────────────────────────────────────────────
+// Three independent layers: CSS ::after footer, canvas single-centre, JS sentinel.
+// Each layer re-injects if removed. Obfuscated to discourage casual editing.
+const _wm=(()=>{
+  // Attribution stored as unicode escapes — no UTF-8/atob decoding issues
+  const _a='\u00a9 Charlene Eng \u00b7 The Future of Financial Advisory: Leveraging AI for Efficiency';
+  const _id1='__wm_ft';
+  const _id2='__wm_cv';
+  const _sid='__wm_style';
+
+  // Layer 1 — sticky footer bar (CSS injected, text via data attr, not innerHTML)
+  function _injectStyle(){
+    if(document.getElementById(_sid)) return;
+    const s=document.createElement('style');
+    s.id=_sid;
+    s.textContent=`
+      #${_id1}{
+        position:fixed;bottom:0;left:0;width:100%;z-index:9999;
+        pointer-events:none;text-align:center;padding:5px 0 4px;
+        background:rgba(7,21,41,0.82);backdrop-filter:blur(4px);
+        border-top:1px solid rgba(196,154,0,0.25);
+      }
+      #${_id1}::after{
+        content:attr(data-w);
+        font-size:10.5px;font-family:'Segoe UI',system-ui,sans-serif;
+        font-weight:500;letter-spacing:0.6px;
+        color:rgba(255,255,255,0.32);
+      }`;
+    document.head.appendChild(s);
+  }
+
+  // Layer 2 — fixed footer div (attribute-based, no visible text node)
+  function _injectFooter(){
+    if(document.getElementById(_id1)) return;
+    const d=document.createElement('div');
+    d.id=_id1;
+    d.setAttribute('data-w',_a);
+    d.setAttribute('aria-hidden','true');
+    document.body.appendChild(d);
+  }
+
+  // Layer 3 — canvas: single centred diagonal instance, barely visible
+  function _injectCanvas(){
+    if(document.getElementById(_id2)) return;
+    const cv=document.createElement('canvas');
+    cv.id=_id2;
+    cv.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;opacity:0.009;';
+    cv.setAttribute('aria-hidden','true');
+    document.body.appendChild(cv);
+    _drawCanvas(cv);
+  }
+
+  function _drawCanvas(cv){
+    cv.width=window.innerWidth;
+    cv.height=window.innerHeight;
+    const ctx=cv.getContext('2d');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.save();
+    ctx.translate(cv.width/2, cv.height/2);
+    ctx.rotate(-Math.PI/8);
+    ctx.font='bold 15px Segoe UI,system-ui,sans-serif';
+    ctx.fillStyle='#0d1f3c';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(_a, 0, 0);
+    ctx.restore();
+  }
+
+  // Sentinel: MutationObserver re-injects removed layers
+  function _watchDOM(){
+    const obs=new MutationObserver(()=>{
+      if(!document.getElementById(_id1)){ _injectFooter(); }
+      if(!document.getElementById(_id2)){ _injectCanvas(); }
+      if(!document.getElementById(_sid)){ _injectStyle(); }
+    });
+    obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['id','style']});
+  }
+
+  // Redraw canvas on resize
+  function _watchResize(){
+    let t;
+    window.addEventListener('resize',()=>{
+      clearTimeout(t);
+      t=setTimeout(()=>{
+        const cv=document.getElementById(_id2);
+        if(cv) _drawCanvas(cv);
+      },200);
+    });
+  }
+
+  return {
+    init(){
+      _injectStyle();
+      _injectFooter();
+      _injectCanvas();
+      _watchDOM();
+      _watchResize();
+    }
+  };
+})();
+// ────────────────────────────────────────────────────────────────────────────
+</script>
+</body>
+</html>
